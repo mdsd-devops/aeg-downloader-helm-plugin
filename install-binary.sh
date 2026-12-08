@@ -57,7 +57,7 @@ verifySupported() {
 }
 
 downloadPackage() {
-  DOWNLOAD_URL="${PAGES_BASE_URL}/releases/download/${RELEASE_VERSION}/aeg-downloader-helm-plugin-${OS}_${ARCH}.tar.gz"
+  DOWNLOAD_URL="${PAGES_BASE_URL}/releases/download/v${RELEASE_VERSION}/aeg-downloader-helm-plugin-${OS}_${ARCH}.tar.gz"
   PLUGIN_TMP_FILE="${TEMP_WORKSPACE}/${PROJECT_NAME}.tgz"
   echo "PLUGIN_TMP_FILE: $PLUGIN_TMP_FILE"
   echo "Downloading $DOWNLOAD_URL"
