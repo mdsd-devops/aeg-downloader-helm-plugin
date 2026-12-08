@@ -1,0 +1,52 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Verify versions match the tag
+        run: |
+          grep -q "^version: \"${GITHUB_REF_NAME}\"" plugin.yaml
+          grep -q "^RELEASE_VERSION=\"${GITHUB_REF_NAME}\"" install-binary.sh
+
+      - name: Build
+        run: make prodbuild
+
+      - name: Publish to GitHub Pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git worktree add -B gh-pages pages origin/gh-pages
+          else
+            git worktree add --orphan -b gh-pages pages
+          fi
+
+          mkdir -p "pages/releases/${GITHUB_REF_NAME}"
+          cp dist/*.tar.gz "pages/releases/${GITHUB_REF_NAME}/"
+          touch pages/.nojekyll
+
+          cd pages
+          git add -A
+          git commit -m "release ${GITHUB_REF_NAME}"
+          git push origin gh-pages

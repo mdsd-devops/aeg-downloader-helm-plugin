@@ -1,0 +1,34 @@
+name: aeg-downloader
+version: "0.0.3"
+usage: "Download file from a secret management service"
+description: "Download file from a secret management service"
+downloaders:
+  - command: ./aeg-downloader/bin/gsm
+    protocols:
+      - gsm
+
+hooks:
+  install: ${HELM_PLUGIN_DIR}/install-binary.sh
+  update: ${HELM_PLUGIN_DIR}/install-binary.sh
+
+# platformHooks:
+#   install:
+#     - os: darwin
+#       arch: arm64
+#       command: ${HELM_PLUGIN_DIR}/install-binary.sh
+#     - os: linux
+#       arch: amd64
+#       command: ${HELM_PLUGIN_DIR}/install-binary.sh
+#     - os: linux
+#       arch: arm64
+#       command: ${HELM_PLUGIN_DIR}/install-binary.sh
+#   update:
+#     - os: darwin
+#       arch: arm64
+#       command: ${HELM_PLUGIN_DIR}/install-binary.sh
+#     - os: linux
+#       arch: amd64
+#       command: ${HELM_PLUGIN_DIR}/install-binary.sh
+#     - os: linux
+#       arch: arm64
+#       command: ${HELM_PLUGIN_DIR}/install-binary.sh
