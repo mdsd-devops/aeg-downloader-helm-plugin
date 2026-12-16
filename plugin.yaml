@@ -1,5 +1,5 @@
 name: aeg-downloader
-version: "0.0.3"
+version: "0.0.4"
 usage: "Download file from a secret management service"
 description: "Download file from a secret management service"
 downloaders:

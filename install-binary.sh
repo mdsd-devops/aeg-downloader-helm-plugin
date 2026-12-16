@@ -2,7 +2,7 @@
 set -e
 
 PROJECT_NAME="aeg-downloader"
-RELEASE_VERSION="0.0.3"
+RELEASE_VERSION="0.0.4"
 PAGES_BASE_URL="https://github.com/mdsd-devops/aeg-downloader-helm-plugin/"
 
 initArch() {
