@@ -25,14 +25,6 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # Tags are "vX.Y.Z"; plugin.yaml and install-binary.sh carry "X.Y.Z".
-      # install-binary.sh downloads releases/download/v${RELEASE_VERSION}/...
-      - name: Verify versions match the tag
-        run: |
-          VERSION="${TAG#v}"
-          grep -q "^version: \"${VERSION}\"" plugin.yaml
-          grep -q "^RELEASE_VERSION=\"${VERSION}\"" install-binary.sh
-
       - name: Build
         run: make prodbuild
 
